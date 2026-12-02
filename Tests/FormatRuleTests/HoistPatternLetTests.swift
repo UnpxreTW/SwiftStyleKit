@@ -14,13 +14,13 @@ private struct HoistPatternLetTests {
 
 	@Test
 	private func `hoistPatternLet .disable 返空陣列`() {
-		let args = FormatRule.hoistPatternLet(rule: .disable, mode: .inline).cliArguments
+		let args = FormatRule.hoistPatternLet(.off).cliArguments
 		#expect(args.isEmpty)
 	}
 
 	@Test
 	private func `hoistPatternLet .enable（mode 預設 .hoist）展開 --enable + --patternLet hoist`() {
-		let args = FormatRule.hoistPatternLet(rule: .enable).cliArguments
+		let args = FormatRule.hoistPatternLet(.on).cliArguments
 		#expect(args == [
 			"--enable", "hoistPatternLet",
 			"--patternLet", "hoist"
@@ -29,7 +29,7 @@ private struct HoistPatternLetTests {
 
 	@Test
 	private func `hoistPatternLet .enable mode .inline 展開 --patternLet inline`() {
-		let args = FormatRule.hoistPatternLet(rule: .enable, mode: .inline).cliArguments
+		let args = FormatRule.hoistPatternLet(.on, mode: .inline).cliArguments
 		#expect(args == [
 			"--enable", "hoistPatternLet",
 			"--patternLet", "inline"
