@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/docComments(rule:mode:)`` 規則的 doc comment 正規化範圍
+	/// ``FormatRule/docComments(_:mode:)`` 規則的 doc comment 正規化範圍
 	///
 	/// 對應 swiftformat 的 `doc-comments` option。
 	public enum DocCommentsMode: String, FormatRuleOption {

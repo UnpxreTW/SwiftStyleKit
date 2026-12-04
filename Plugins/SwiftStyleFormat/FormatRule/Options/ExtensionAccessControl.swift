@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/extensionAccessControl(rule:mode:)`` 的存取控制修飾詞擺位
+	/// ``FormatRule/extensionAccessControl(_:mode:)`` 的存取控制修飾詞擺位
 	///
 	/// 對應 swiftformat 的 `extension-acl` option。
 	public enum ExtensionACLPlacement: String, FormatRuleOption {

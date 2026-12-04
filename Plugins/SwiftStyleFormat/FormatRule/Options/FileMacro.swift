@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/fileMacro(rule:mode:)`` 偏好的檔案巨集
+	/// ``FormatRule/fileMacro(_:mode:)`` 偏好的檔案巨集
 	///
 	/// 對應 swiftformat 的 `file-macro` option。Swift 6 起 `#file` 與 `#fileID` 行為相同。
 	public enum FileMacro: String, FormatRuleOption {

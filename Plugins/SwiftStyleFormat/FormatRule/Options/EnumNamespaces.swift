@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/enumNamespaces(rule:mode:)`` 轉換命名空間型別的範圍
+	/// ``FormatRule/enumNamespaces(_:mode:)`` 轉換命名空間型別的範圍
 	///
 	/// 對應 swiftformat 的 `enum-namespaces` option。
 	public enum EnumNamespacesMode: String, FormatRuleOption {
