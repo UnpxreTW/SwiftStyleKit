@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/emptyBraces(rule:mode:)`` 對空大括號的處理方式
+	/// ``FormatRule/emptyBraces(_:mode:)`` 對空大括號的處理方式
 	///
 	/// 對應 swiftformat 的 `empty-braces` option。
 	public enum EmptyBracesSpacing: String, FormatRuleOption {
