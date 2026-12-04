@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/hoistPatternLet(rule:mode:)`` 的 `let` / `var` binding 擺位
+	/// ``FormatRule/hoistPatternLet(_:mode:)`` 的 `let` / `var` binding 擺位
 	///
 	/// 對應 swiftformat 的 `pattern-let` option。
 	public enum PatternLet: String, FormatRuleOption {
