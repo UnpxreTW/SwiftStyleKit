@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/elseOnSameLine(rule:elsePosition:guardElse:)`` 的 `else` / `catch` 擺位
+	/// ``FormatRule/elseOnSameLine(_:elsePosition:guardElse:)`` 的 `else` / `catch` 擺位
 	///
 	/// 對應 swiftformat 的 `else-position` option。
 	public enum ElsePosition: String, FormatRuleOption {
@@ -23,7 +23,7 @@ extension FormatRule {
 		public static let flagName = "elsePosition"
 	}
 
-	/// ``FormatRule/elseOnSameLine(rule:elsePosition:guardElse:)`` 對 `guard` 的 `else` 擺位
+	/// ``FormatRule/elseOnSameLine(_:elsePosition:guardElse:)`` 對 `guard` 的 `else` 擺位
 	///
 	/// 對應 swiftformat 的 `guard-else` option。
 	public enum GuardElsePosition: String, FormatRuleOption {
