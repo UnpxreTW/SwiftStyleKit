@@ -398,7 +398,7 @@ public enum FormatRule {
 	/// 移除可省略的 `return` 關鍵字
 	///
 	/// 涵蓋：單行 closure、Swift 5.1+ 單一表達式 computed property / function（SE-0255）、
-	/// Swift 5.9+ if / switch expression（SE-0380、配合 ``conditionalAssignment(rule:mode:)`` 規則）。
+	/// Swift 5.9+ if / switch expression（SE-0380、配合 ``conditionalAssignment(_:mode:)`` 規則）。
 	case redundantReturn(rule: Flag)
 
 	/// 插入 / 移除顯式 `self.` 的策略（含 `@autoclosure` 函式白名單）
@@ -772,8 +772,8 @@ public enum FormatRule {
 
 	/// type 宣告邊界（開頭與結尾）的空白行政策
 	///
-	/// 對應 swiftformat 全域 option `type-blank-lines`——``blankLinesAtStartOfScope(rule:)``
-	/// 與 ``blankLinesAtEndOfScope(rule:)`` 共讀它（見 swiftformat issue #1745）。無
+	/// 對應 swiftformat 全域 option `type-blank-lines`——``blankLinesAtStartOfScope(_:)-(OnToken)``
+	/// 與 ``blankLinesAtEndOfScope(_:)-(OnToken)`` 共讀它（見 swiftformat issue #1745）。無
 	/// ``Flag``：option 不是規則、swiftformat 沒有 `--enable` / `--disable` 之分。
 	/// `mode` 簽名預設 `.preserve`、展開成 `--typeBlankLines preserve`；設為 `nil` 則不展開、
 	/// 由 swiftformat 取上游預設。**簽名預設不等於本套件選用值**——實際採用的政策釘在
