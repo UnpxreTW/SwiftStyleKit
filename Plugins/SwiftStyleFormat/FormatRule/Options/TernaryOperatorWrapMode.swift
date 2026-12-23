@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/wrap(rule:maxWidth:noWrapOperators:assetLiterals:wrapTernary:wrapStringInterpolation:)``
+	/// ``FormatRule/wrap(rule:maxWidth:noWrapOperators:assetLiterals:wrapTernary:)``
 	/// 對多行三元運算式 `a ? b : c` 的換行模式
 	///
 	/// 對應 swiftformat 的 `wrap-ternary` option。

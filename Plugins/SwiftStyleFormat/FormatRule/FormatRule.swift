@@ -20,7 +20,7 @@
 /// 每個 case 對應 swiftformat 一條 rule，Mirror reflection 自動展開為 CLI 參數。
 ///
 /// 漸進遷移中：規則逐條搬進巢狀 ``Storage`` enum、改由型別安全的 `.on` / `.off` static func
-/// 工廠建立（已遷者由載體 case ``_storage(_:)`` 承載）；尚未遷的維持原 `case`、以 `rule: Flag` 建立。
+/// 工廠建立（已遷者由載體 case `_storage(_:)` 承載）；尚未遷的維持原 `case`、以 `rule: Flag` 建立。
 /// 全部遷完後 FormatRule 會轉成 struct、``Storage`` 改 internal。
 public enum FormatRule {
 
@@ -418,8 +418,9 @@ public enum FormatRule {
 
 	/// 移除冗餘的型別標註（含 Swift 5.9+ if/switch expression、SE-0380）
 	///
-	/// 不帶 mode 參數：型別推導模式由 `--property-types` 選項控制、與 ``propertyTypes`` 規則共用，
-	/// 統一在 ``propertyTypes`` 設定（SwiftStyleKit 選 `.explicit`）。swiftformat 0.55.0 起此選項
+	/// 不帶 mode 參數：型別推導模式由 `--property-types` 選項控制、與
+	/// ``propertyTypes(rule:propertyTypes:inferredTypes:preservedPropertyTypes:)`` 規則共用，
+	/// 統一在該規則設定（SwiftStyleKit 選 `.explicit`）。swiftformat 0.55.0 起此選項
 	/// 由 `--redundant-type` 改名為 `--property-types`、在此另設只會 emit 已 deprecated 的舊名。
 	case redundantType(rule: Flag)
 
@@ -829,7 +830,7 @@ public enum FormatRule {
 
 	/// 已遷移規則的後端聯集（逐條長大）；對外名與型別安全由 ``FormatRule`` 的 static func 工廠提供。
 	///
-	/// 過渡期為 public（因被 public 載體 ``_storage(_:)`` 引用）；最終 flip 成 struct 後改 internal。
+	/// 過渡期為 public（因被 public 載體 `_storage(_:)` 引用）；最終 flip 成 struct 後改 internal。
 	public enum Storage {
 
 		/// 當設定的單字字首為大寫時轉換成全大寫，清單見 ``defaultAcronyms``

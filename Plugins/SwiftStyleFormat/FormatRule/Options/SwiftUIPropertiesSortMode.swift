@@ -8,7 +8,9 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/organizeDeclarations`` 對 SwiftUI property（`@State` / `@Binding` 等）的排序模式
+	// swiftlint:disable:next line_length
+	/// ``FormatRule/organizeDeclarations(rule:organizationMode:visibilityOrder:typeOrder:visibilityMarks:typeMarks:categoryMark:markCategories:beforeMarks:lifecycle:organizeTypes:classThreshold:structThreshold:enumThreshold:extensionThreshold:markClassThreshold:markStructThreshold:markEnumThreshold:markExtensionThreshold:sortSwiftUIProperties:typeBodyMarks:groupBlankLines:)``
+	/// 對 SwiftUI property（`@State` / `@Binding` 等）的排序模式
 	///
 	/// 對應 swiftformat 的 `sort-swiftui-properties` option。
 	public enum SwiftUIPropertiesSortMode: String, FormatRuleOption {

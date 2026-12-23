@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/wrap(rule:maxWidth:noWrapOperators:assetLiterals:wrapTernary:wrapStringInterpolation:)``
+	/// ``FormatRule/wrap(rule:maxWidth:noWrapOperators:assetLiterals:wrapTernary:)``
 	/// 對 Xcode asset literal token（`#colorLiteral` / `#imageLiteral`）的字寬計算模式
 	///
 	/// 對應 swiftformat 的 `asset-literals` option。
