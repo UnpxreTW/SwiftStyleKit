@@ -20,7 +20,7 @@
 ///
 /// `cliValue` 由 default extension 對 String RawRepresentable 自動取 `rawValue`；
 /// 帶 associated value 的 enum（如 ``FormatRule/PreferSynthesizedInitMode``）需於
-/// 自身型別實作 `cliValue`。default extension 見 ``FormatRuleOption+RawValue``。
+/// 自身型別實作 `cliValue`。default extension 見 `FormatRuleOption+RawValue.swift`。
 public protocol FormatRuleOption {
 
 	/// 對應的 swiftformat CLI option flag 名稱（不含 `--` 前綴）

@@ -8,7 +8,9 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/organizeDeclarations`` 的整體組織模式
+	// swiftlint:disable:next line_length
+	/// ``FormatRule/organizeDeclarations(rule:organizationMode:visibilityOrder:typeOrder:visibilityMarks:typeMarks:categoryMark:markCategories:beforeMarks:lifecycle:organizeTypes:classThreshold:structThreshold:enumThreshold:extensionThreshold:markClassThreshold:markStructThreshold:markEnumThreshold:markExtensionThreshold:sortSwiftUIProperties:typeBodyMarks:groupBlankLines:)``
+	/// 的整體組織模式
 	///
 	/// 對應 swiftformat 的 `organization-mode` option。決定 `visibility-order` 跟
 	/// `type-order` 的預設值與 organize 主軸。
