@@ -595,6 +595,24 @@ extension FormatRule {
 	public static func hoistPatternLet(_ state: OffToken, mode: PatternLet = .hoist) -> FormatRule {
 		fatalError("unavailable")
 	}
+
+	// MARK: hoistTry
+
+	/// 啟用 + 帶 option（option 預設＝Storage case 所載預設）
+	public static func hoistTry(_ state: OnToken, throwCapturing: String? = nil) -> FormatRule {
+		._storage(.hoistTry(rule: .enable, throwCapturing: throwCapturing))
+	}
+
+	/// 停用（不可帶 option）
+	public static func hoistTry(_ state: OffToken) -> FormatRule {
+		._storage(.hoistTry(rule: .disable))
+	}
+
+	/// `.off` 誤帶 option 的編譯期診斷（命中即報錯、不會被呼叫）
+	@available(*, unavailable, message: ".off 不可帶 option（option 只在 .on 有效）")
+	public static func hoistTry(_ state: OffToken, throwCapturing: String? = nil) -> FormatRule {
+		fatalError("unavailable")
+	}
 }
 
 // swiftlint:enable line_length

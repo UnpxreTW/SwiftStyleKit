@@ -56,7 +56,7 @@ extension FormatRule {
 		.headerFileName(.on),
 		.hoistAwait(.on),
 		.hoistPatternLet(.on),
-		.hoistTry(rule: .enable),
+		.hoistTry(.on),
 		// indent: .tab——縮排的視覺寬度交給讀者決定，對視力需求不同的
 		// 人友善。tab 在語意上就是「一層縮排」，實際顯示幾欄寬由每位
 		// 開發者在自己的編輯器設定；需要較寬縮排才能看清層級的人可自行

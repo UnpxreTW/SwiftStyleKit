@@ -24,12 +24,6 @@
 /// 全部遷完後 FormatRule 會轉成 struct、``Storage`` 改 internal。
 public enum FormatRule {
 
-	/// 把行內 `try` 移到表達式開頭
-	///
-	/// `throwCapturing` 為帶 throwing `@autoclosure` 參數的函式清單、其呼叫點的 `try`
-	/// 不外搬；`nil` 表無此類函式。
-	case hoistTry(rule: Flag, throwCapturing: String? = nil)
-
 	/// 依 scope 層級縮排程式碼
 	///
 	/// `indent` 縮排單位、`tabWidth` tab 視覺寬度（`nil` 為 unspecified）、`smartTabs`
@@ -996,6 +990,12 @@ public enum FormatRule {
 		///
 		/// `mode` 為 `.hoist` 把 `let` 一次提到 pattern 最前、`.inline` 讓每個 binding 各自帶 `let`。
 		case hoistPatternLet(rule: Flag, mode: PatternLet = .hoist)
+
+		/// 把行內 `try` 移到表達式開頭
+		///
+		/// `throwCapturing` 為帶 throwing `@autoclosure` 參數的函式清單、其呼叫點的 `try`
+		/// 不外搬；`nil` 表無此類函式。
+		case hoistTry(rule: Flag, throwCapturing: String? = nil)
 	}
 }
 
