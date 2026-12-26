@@ -61,7 +61,7 @@ extension FormatRule {
 		// 人友善。tab 在語意上就是「一層縮排」，實際顯示幾欄寬由每位
 		// 開發者在自己的編輯器設定；需要較寬縮排才能看清層級的人可自行
 		// 調整，不必改動檔案、也不影響他人
-		.indent(rule: .enable),
+		.indent(.on),
 		.initCoderUnavailable(rule: .enable),
 		// 不啟用：Opt-in 規則、且有 footgun——規則只看 .count token 不知 type 是否
 		// 實作 isEmpty，對自訂 type 暴露 .count 但無 .isEmpty 改寫後編譯 fail

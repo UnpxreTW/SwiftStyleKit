@@ -24,23 +24,6 @@
 /// 全部遷完後 FormatRule 會轉成 struct、``Storage`` 改 internal。
 public enum FormatRule {
 
-	/// 依 scope 層級縮排程式碼
-	///
-	/// `indent` 縮排單位、`tabWidth` tab 視覺寬度（`nil` 為 unspecified）、`smartTabs`
-	/// 對齊獨立於 tab 寬度、`indentCase` switch 內 case 是否多縮一層、`ifdef` `#if`
-	/// 區塊縮排方式、`xcodeIndentation` 是否對齊 Xcode 縮排、`indentStrings` 多行字串
-	/// 是否跟著縮排。
-	case indent(
-		rule: Flag,
-		indent: Indentation = .tab,
-		tabWidth: Int? = nil,
-		smartTabs: Toggle = .enable,
-		indentCase: Toggle = .disable,
-		ifdef: IfdefIndent = .outdent,
-		xcodeIndentation: Toggle = .disable,
-		indentStrings: Toggle = .enable
-	)
-
 	/// 替未實作的 `required init(coder:)` 加 `@available(*, unavailable)`
 	///
 	/// `initCoderNil` 為 `.enable` 時把 unavailable `init?(coder:)` 的 `fatalError` 換成 `nil`。
@@ -996,6 +979,23 @@ public enum FormatRule {
 		/// `throwCapturing` 為帶 throwing `@autoclosure` 參數的函式清單、其呼叫點的 `try`
 		/// 不外搬；`nil` 表無此類函式。
 		case hoistTry(rule: Flag, throwCapturing: String? = nil)
+
+		/// 依 scope 層級縮排程式碼
+		///
+		/// `indent` 縮排單位、`tabWidth` tab 視覺寬度（`nil` 為 unspecified）、`smartTabs`
+		/// 對齊獨立於 tab 寬度、`indentCase` switch 內 case 是否多縮一層、`ifdef` `#if`
+		/// 區塊縮排方式、`xcodeIndentation` 是否對齊 Xcode 縮排、`indentStrings` 多行字串
+		/// 是否跟著縮排。
+		case indent(
+			rule: Flag,
+			indent: Indentation = .tab,
+			tabWidth: Int? = nil,
+			smartTabs: Toggle = .enable,
+			indentCase: Toggle = .disable,
+			ifdef: IfdefIndent = .outdent,
+			xcodeIndentation: Toggle = .disable,
+			indentStrings: Toggle = .enable
+		)
 	}
 }
 

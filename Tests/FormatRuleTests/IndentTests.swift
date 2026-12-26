@@ -14,12 +14,12 @@ private struct IndentTests {
 
 	@Test
 	private func `indent .disable 返空陣列`() {
-		#expect(FormatRule.indent(rule: .disable).cliArguments.isEmpty)
+		#expect(FormatRule.indent(.off).cliArguments.isEmpty)
 	}
 
 	@Test
 	private func `indent .enable 預設值展開（tab / outdent / indentStrings）`() {
-		let args = FormatRule.indent(rule: .enable).cliArguments
+		let args = FormatRule.indent(.on).cliArguments
 		#expect(args == [
 			"--enable", "indent",
 			"--indent", "tab",
@@ -33,7 +33,7 @@ private struct IndentTests {
 
 	@Test
 	private func `indent .spaces 與 tabWidth 展開`() {
-		let args = FormatRule.indent(rule: .enable, indent: .spaces(2), tabWidth: 4).cliArguments
+		let args = FormatRule.indent(.on, indent: .spaces(2), tabWidth: 4).cliArguments
 		#expect(args == [
 			"--enable", "indent",
 			"--indent", "2",
