@@ -631,6 +631,24 @@ extension FormatRule {
 	public static func indent(_ state: OffToken, indent: Indentation = .tab, tabWidth: Int? = nil, smartTabs: Toggle = .enable, indentCase: Toggle = .disable, ifdef: IfdefIndent = .outdent, xcodeIndentation: Toggle = .disable, indentStrings: Toggle = .enable) -> FormatRule {
 		fatalError("unavailable")
 	}
+
+	// MARK: initCoderUnavailable
+
+	/// 啟用 + 帶 option（option 預設＝Storage case 所載預設）
+	public static func initCoderUnavailable(_ state: OnToken, initCoderNil: Toggle = .disable) -> FormatRule {
+		._storage(.initCoderUnavailable(rule: .enable, initCoderNil: initCoderNil))
+	}
+
+	/// 停用（不可帶 option）
+	public static func initCoderUnavailable(_ state: OffToken) -> FormatRule {
+		._storage(.initCoderUnavailable(rule: .disable))
+	}
+
+	/// `.off` 誤帶 option 的編譯期診斷（命中即報錯、不會被呼叫）
+	@available(*, unavailable, message: ".off 不可帶 option（option 只在 .on 有效）")
+	public static func initCoderUnavailable(_ state: OffToken, initCoderNil: Toggle = .disable) -> FormatRule {
+		fatalError("unavailable")
+	}
 }
 
 // swiftlint:enable line_length
