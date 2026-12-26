@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/indent(rule:indent:tabWidth:smartTabs:indentCase:ifdef:xcodeIndentation:indentStrings:)``
+	/// ``FormatRule/indent(_:indent:tabWidth:smartTabs:indentCase:ifdef:xcodeIndentation:indentStrings:)``
 	/// 的縮排單位
 	///
 	/// 對應 swiftformat 的 `indent` option。swiftformat 上游預設為 4 空格。

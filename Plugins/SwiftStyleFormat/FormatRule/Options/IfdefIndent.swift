@@ -8,7 +8,7 @@
 
 extension FormatRule {
 
-	/// ``FormatRule/indent(rule:indent:tabWidth:smartTabs:indentCase:ifdef:xcodeIndentation:indentStrings:)``
+	/// ``FormatRule/indent(_:indent:tabWidth:smartTabs:indentCase:ifdef:xcodeIndentation:indentStrings:)``
 	/// 的 `#if` 區塊縮排方式
 	///
 	/// 對應 swiftformat 的 `ifdef` option。

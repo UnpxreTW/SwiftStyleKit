@@ -613,6 +613,24 @@ extension FormatRule {
 	public static func hoistTry(_ state: OffToken, throwCapturing: String? = nil) -> FormatRule {
 		fatalError("unavailable")
 	}
+
+	// MARK: indent
+
+	/// 啟用 + 帶 option（option 預設＝Storage case 所載預設）
+	public static func indent(_ state: OnToken, indent: Indentation = .tab, tabWidth: Int? = nil, smartTabs: Toggle = .enable, indentCase: Toggle = .disable, ifdef: IfdefIndent = .outdent, xcodeIndentation: Toggle = .disable, indentStrings: Toggle = .enable) -> FormatRule {
+		._storage(.indent(rule: .enable, indent: indent, tabWidth: tabWidth, smartTabs: smartTabs, indentCase: indentCase, ifdef: ifdef, xcodeIndentation: xcodeIndentation, indentStrings: indentStrings))
+	}
+
+	/// 停用（不可帶 option）
+	public static func indent(_ state: OffToken) -> FormatRule {
+		._storage(.indent(rule: .disable))
+	}
+
+	/// `.off` 誤帶 option 的編譯期診斷（命中即報錯、不會被呼叫）
+	@available(*, unavailable, message: ".off 不可帶 option（option 只在 .on 有效）")
+	public static func indent(_ state: OffToken, indent: Indentation = .tab, tabWidth: Int? = nil, smartTabs: Toggle = .enable, indentCase: Toggle = .disable, ifdef: IfdefIndent = .outdent, xcodeIndentation: Toggle = .disable, indentStrings: Toggle = .enable) -> FormatRule {
+		fatalError("unavailable")
+	}
 }
 
 // swiftlint:enable line_length
