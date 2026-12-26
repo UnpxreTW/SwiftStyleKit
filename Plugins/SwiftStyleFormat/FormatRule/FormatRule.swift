@@ -24,11 +24,6 @@
 /// 全部遷完後 FormatRule 會轉成 struct、``Storage`` 改 internal。
 public enum FormatRule {
 
-	/// 替未實作的 `required init(coder:)` 加 `@available(*, unavailable)`
-	///
-	/// `initCoderNil` 為 `.enable` 時把 unavailable `init?(coder:)` 的 `fatalError` 換成 `nil`。
-	case initCoderUnavailable(rule: Flag, initCoderNil: Toggle = .disable)
-
 	/// 把 `foo.count == 0` 改寫成 `foo.isEmpty`、`foo.count > 0` 改寫成 `!foo.isEmpty`
 	///
 	/// **Footgun**：規則只看 `.count` token pattern、不知 type 是否有 `isEmpty` property。
@@ -996,6 +991,11 @@ public enum FormatRule {
 			xcodeIndentation: Toggle = .disable,
 			indentStrings: Toggle = .enable
 		)
+
+		/// 替未實作的 `required init(coder:)` 加 `@available(*, unavailable)`
+		///
+		/// `initCoderNil` 為 `.enable` 時把 unavailable `init?(coder:)` 的 `fatalError` 換成 `nil`。
+		case initCoderUnavailable(rule: Flag, initCoderNil: Toggle = .disable)
 	}
 }
 
