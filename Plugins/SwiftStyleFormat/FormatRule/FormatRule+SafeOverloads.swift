@@ -649,6 +649,18 @@ extension FormatRule {
 	public static func initCoderUnavailable(_ state: OffToken, initCoderNil: Toggle = .disable) -> FormatRule {
 		fatalError("unavailable")
 	}
+
+	// MARK: isEmpty
+
+	/// 啟用 + 帶 option（option 預設＝Storage case 所載預設）
+	public static func isEmpty(_ state: OnToken) -> FormatRule {
+		._storage(.isEmpty(rule: .enable))
+	}
+
+	/// 停用（不可帶 option）
+	public static func isEmpty(_ state: OffToken) -> FormatRule {
+		._storage(.isEmpty(rule: .disable))
+	}
 }
 
 // swiftlint:enable line_length
