@@ -14,12 +14,12 @@ private struct IsEmptyTests {
 
 	@Test
 	private func `isEmpty .disable 返空陣列`() {
-		#expect(FormatRule.isEmpty(rule: .disable).cliArguments.isEmpty)
+		#expect(FormatRule.isEmpty(.off).cliArguments.isEmpty)
 	}
 
 	@Test
 	private func `isEmpty .enable 展開 --enable isEmpty`() {
-		let args = FormatRule.isEmpty(rule: .enable).cliArguments
+		let args = FormatRule.isEmpty(.on).cliArguments
 		#expect(args == ["--enable", "isEmpty"])
 	}
 }
